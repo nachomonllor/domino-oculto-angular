@@ -1,3 +1,5 @@
+DEPLOY: https://domino-oculto-nacho.web.app/
+
 # Dominó Oculto
 
 Angular 19, la misma versión que la sala de juegos.
