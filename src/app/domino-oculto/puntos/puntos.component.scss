@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+svg {
+  width: 72%;
+  height: 72%;
+  /* Toma el color de quien lo contiene: claro en la mesa, oscuro en la ficha */
+  fill: currentColor;
+}

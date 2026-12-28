@@ -1,0 +1,27 @@
+<div class="tablero" [style.--filas]="filas()" [style.--cols]="columnas()">
+  @for (celda of casillas(); track $index) {
+    <div
+      class="celda"
+      [class.cubierta]="celda.cubierta"
+      [class.sel]="celda.seleccionada"
+      [attr.data-f]="celda.f"
+      [attr.data-c]="celda.c"
+    >
+      <div class="cara"><app-domino-puntos [valor]="celda.valor" /></div>
+    </div>
+  }
+
+  @for (ficha of fichas(); track ficha.fila + '-' + ficha.columna) {
+    <div
+      class="ficha"
+      [class.v]="ficha.vertical"
+      [class.rep]="ficha.repetida"
+      [style.--f]="ficha.fila"
+      [style.--c]="ficha.columna"
+    >
+      <div class="mitad"><app-domino-puntos [valor]="ficha.valores[0]" /></div>
+      <div class="sep"></div>
+      <div class="mitad"><app-domino-puntos [valor]="ficha.valores[1]" /></div>
+    </div>
+  }
+</div>

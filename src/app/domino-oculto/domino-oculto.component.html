@@ -1,0 +1,67 @@
+<main>
+  <header>
+    <div>
+      <h1>Dominó Oculto</h1>
+      <p class="reglas">
+        La grilla esconde un juego completo de dominó, con cada par de números una sola vez.
+        Tocá una casilla y después una vecina (o arrastrá entre las dos) para formar una ficha.
+        Tocá una ficha para sacarla. Ganás cuando todo queda cubierto sin repetir ningún par.
+      </p>
+    </div>
+    <div class="stats">
+      <div><span>Nivel</span><b>{{ juego.indiceNivel() + 1 }}/{{ niveles.length }}</b></div>
+      <div><span>Movimientos</span><b>{{ juego.movimientos() }}</b></div>
+      <div><span>Fichas</span><b>{{ juego.fichas().length }}/{{ juego.totalFichas() }}</b></div>
+    </div>
+  </header>
+
+  <section class="juego">
+    <div class="mesa"><app-domino-tablero /></div>
+
+    <aside>
+      <div class="caja">
+        <h2>Pares del juego</h2>
+        <div class="pares" [style.--n]="juego.nivel().n + 1">
+          @for (par of pares(); track $index) {
+            @if (par) {
+              <div class="par" [class.usado]="par.veces === 1" [class.rep]="par.veces > 1">{{ par.texto }}</div>
+            } @else {
+              <div></div>
+            }
+          }
+        </div>
+        <p class="nota">Verde: ya usado. Rojo: repetido.</p>
+      </div>
+
+      <div class="caja">
+        <h2>Niveles</h2>
+        <div class="niveles">
+          @for (i of niveles; track i) {
+            <button
+              type="button"
+              [class.act]="i === juego.indiceNivel()"
+              [class.hecho]="juego.hechos().includes(i)"
+              [disabled]="!juego.estaLibre(i)"
+              (click)="juego.irANivel(i)"
+            >{{ i + 1 }}</button>
+          }
+        </div>
+      </div>
+
+      <div class="botones">
+        <button type="button" [disabled]="!juego.fichas().length" (click)="juego.deshacer()">Deshacer</button>
+        <button type="button" class="prim" (click)="juego.reiniciar()">Reiniciar nivel</button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+@if (juego.victoria(); as v) {
+  <div class="cartel" role="dialog" aria-modal="true" aria-labelledby="domino-titulo">
+    <div>
+      <h2 id="domino-titulo">{{ v.titulo }}</h2>
+      <p>{{ v.texto }}</p>
+      <button #botonCartel type="button" class="prim" (click)="juego.siguiente()">{{ v.boton }}</button>
+    </div>
+  </div>
+}
